@@ -281,6 +281,7 @@ const TABS={
   owner:[['dash','📊','الرئيسية'],['reps','🧑‍💼','المناديب'],['prods','🏷️','الأصناف'],['custs','👥','العملاء'],['more','⚙️','المزيد']]
 };
 function start(){VIEW=TABS[S.me.role][0][0];render();
+  if(Q.some(q=>q.status!=='failed'))syncQ().then(n=>{if(n)refresh().catch(()=>{})}).catch(()=>{});
   setInterval(()=>{if(S&&!document.hidden&&!modalN&&busyN===0)refresh().catch(()=>{})},60000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!modalN)refresh().catch(()=>{})});}
 function render(){
